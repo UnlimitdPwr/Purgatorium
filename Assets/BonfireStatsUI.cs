@@ -81,8 +81,31 @@ public class BonfireStatsUI : MonoBehaviour
         }
     }
 
+    // StatsContainer (the see-through box behind the stat rows) stretches with
+    // the screen, so it overlaps Confirm / Cancel / Back. As the panel's last
+    // child it was drawn on top of them and its background caught every click.
+    // Making the box click-through and drawing it first fixes that in any scene,
+    // without editing the scene (the +/- buttons inside the box still work).
+    private void KeepStatsBoxBehindButtons()
+    {
+        Transform box = transform.Find("StatsContainer");
+
+        if (box == null)
+            return;
+
+        Image background = box.GetComponent<Image>();
+
+        if (background != null)
+            background.raycastTarget = false;
+
+        box.SetAsFirstSibling();
+    }
+
     public void BeginStatSelection()
     {
+        // Make sure the Confirm / Cancel / Back buttons can be clicked.
+        KeepStatsBoxBehindButtons();
+
         // This function creates a snapshot of the player's real stats so upgrades can be tested without being permanently applied.
 
         originalHealthLevel = playerStats.HealthLevel;

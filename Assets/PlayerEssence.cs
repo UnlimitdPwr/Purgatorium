@@ -38,6 +38,14 @@ public class PlayerEssence : MonoBehaviour
     }
 
 
+    // Testing shortcut: right-click the PlayerEssence component in Play mode.
+    [ContextMenu("Debug: Add 1000 Essence")]
+    private void DebugAddEssence()
+    {
+        AddEssence(1000);
+    }
+
+
     // =========================
     // SPEND ESSENCE
     // =========================

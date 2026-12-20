@@ -4,11 +4,29 @@ using UnityEngine.InputSystem;
 public class InteractionScript : MonoBehaviour
 {
     private IInteractable currentInteractable;
+    private DialogueManager dialogueManager;
+
+    private void Awake()
+    {
+        dialogueManager = FindFirstObjectByType<DialogueManager>();
+    }
 
     private void Update()
     {
+        if (Keyboard.current == null) return;
+
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
+            // DialogueManager owns E while dialogue is active.
+            // Also prevents the same E press from starting another
+            // interaction on the frame dialogue ends.
+            if (dialogueManager != null &&
+                (dialogueManager.IsDialogueActive ||
+                 dialogueManager.WasInputConsumedThisFrame))
+            {
+                return;
+            }
+
             Interact();
         }
     }
